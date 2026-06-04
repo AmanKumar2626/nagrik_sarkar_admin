@@ -18,16 +18,15 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-protected $fillable = [
-    'name',
-    'email',
-    'password',
-    'role',
-    'state_id',
-    'district_id',
-    'block_id',
-    'gram_id',
-];
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'state_id',
+        'district_id',
+        'block_id',
+        'gram_id',
+    ];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -50,5 +49,25 @@ protected $fillable = [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function state()
+    {
+        return $this->belongsTo(State::class);
+    }
+
+    public function district()
+    {
+        return $this->belongsTo(District::class);
+    }
+
+    public function block()
+    {
+        return $this->belongsTo(Block::class);
+    }
+
+    public function gp()
+    {
+        return $this->belongsTo(Gp::class, 'gram_id');
     }
 }

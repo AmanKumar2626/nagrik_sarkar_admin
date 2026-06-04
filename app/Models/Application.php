@@ -10,7 +10,7 @@ class Application extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
+        'citizen_id',
         'state_id',
         'district_id',
         'block_id',
@@ -26,7 +26,7 @@ class Application extends Model
         'assigned_to',
         'remarks',
         'submitted_at',
-        'resolved_at'
+        'resolved_at',
     ];
 
     protected $casts = [
@@ -47,11 +47,13 @@ class Application extends Model
 
         static::creating(function ($model) {
 
-            // Generate Unique Reference Number
-            $model->reference_no =
-                'GRV-'.date('Y').'-'.strtoupper(uniqid());
+            if (!$model->reference_no) {
+                $model->reference_no = 'GRV-'.date('Y').'-'.strtoupper(uniqid());
+            }
 
-            $model->submitted_at = now();
+            if (!$model->submitted_at) {
+                $model->submitted_at = now();
+            }
 
             // Default status if not set
             if (!$model->status) {
@@ -60,9 +62,9 @@ class Application extends Model
         });
     }
 
-    public function user()
+    public function citizen()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Citizen::class);
     }
 
     public function category()
@@ -110,7 +112,19 @@ class Application extends Model
     {
         $this->update([
             'status' => self::STATUS_RESOLVED,
-            'resolved_at' => now()
+            'resolved_at' => now(),
         ]);
+    }
+
+    public static function statuses(): array
+    {
+        return [
+            self::STATUS_SUBMITTED,
+            self::STATUS_IN_REVIEW,
+            self::STATUS_ASSIGNED,
+            self::STATUS_RESOLVED,
+            self::STATUS_REJECTED,
+            self::STATUS_CLOSED,
+        ];
     }
 }

@@ -9,7 +9,7 @@ class District extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['state_id','name'];
+    protected $fillable = ['state_id', 'name', 'code'];
 
     public function state()
     {

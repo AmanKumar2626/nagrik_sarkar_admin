@@ -3,7 +3,7 @@
 return [
   "creatorName" => "NextByte Tech Solutions",
   "creatorUrl" => "https://nextbytestech.com/",
-  "templateName" => "Admin Panel",
+  "templateName" => "Nagrik Sarkar",
   "templateSuffix" => "Sneat Bootstrap Dashboard FREE",
   "templateVersion" => "2.0.0",
   "templateFree" => true,

@@ -10,7 +10,7 @@ class GrievanceHistory extends Model
     use HasFactory;
 
     protected $fillable = [
-        'grievance_id',
+        'application_id',
         'updated_by',
         'old_status',
         'new_status',

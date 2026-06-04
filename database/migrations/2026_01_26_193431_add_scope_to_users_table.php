@@ -12,11 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-                $table->foreignId('state_id')->nullable();
-                $table->foreignId('district_id')->nullable();
-                $table->foreignId('block_id')->nullable();
-                $table->foreignId('gram_id')->nullable();
-                          $table->enum('role', ['state','district','block','gp']);
+            $table->foreignId('state_id')->nullable();
+            $table->foreignId('district_id')->nullable();
+            $table->foreignId('block_id')->nullable();
+            $table->foreignId('gram_id')->nullable();
         });
     }
 
@@ -26,7 +25,12 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropColumn([
+                'state_id',
+                'district_id',
+                'block_id',
+                'gram_id',
+            ]);
         });
     }
 };

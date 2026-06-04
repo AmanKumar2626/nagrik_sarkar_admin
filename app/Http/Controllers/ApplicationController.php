@@ -2,107 +2,139 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Application;
-use Illuminate\Support\Facades\File;
-
-use Auth;
+use App\Models\Category;
+use App\Models\Department;
+use App\Models\GrievanceHistory;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class ApplicationController extends Controller
 {
-    public function new()
+    public function new(Request $request)
     {
-        // $role = Auth::user()->role;
+        $data = $this->applicationListData($request, [Application::STATUS_SUBMITTED]);
 
-        // $applications = Application::where('status', 'new')
-        //     ->where('current_level', $role)
-        //     ->latest()
-        //     ->get();
-    $path = resource_path('data/application.json');
-    if (!File::exists($path)) {
-        abort(404, 'JSON file not found');
+        return view('content.applications.new', $data);
     }
 
-    $json = File::get($path);
-    $data = json_decode($json, true);
-
-    $applications = collect($data['applications'])
-        ->where('status', 'new')
-        ->values();
-        return view('content.applications.new', compact('applications'));
-
-    }
-
-    public function pending()
+    public function pending(Request $request)
     {
-        // $role = Auth::user()->role;
+        $data = $this->applicationListData($request, [
+            Application::STATUS_IN_REVIEW,
+            Application::STATUS_ASSIGNED,
+        ]);
 
-        // $applications = Application::where('status', 'pending')
-        //     ->where('current_level', $role)
-        //     ->latest()
-        //     ->get();
-
-        $path = resource_path('data/application.json');
-    if (!File::exists($path)) {
-        abort(404, 'JSON file not found');
+        return view('content.applications.pending', $data);
     }
 
-    $json = File::get($path);
-    $data = json_decode($json, true);
-
-    $applications = collect($data['applications'])
-        ->where('status', 'pending')
-        ->values();
-
-        return view('content.applications.pending', compact('applications'));
-    }
-
-    public function approved()
+    public function approved(Request $request)
     {
-        // $role = Auth::user()->role;
+        $data = $this->applicationListData($request, [
+            Application::STATUS_RESOLVED,
+            Application::STATUS_CLOSED,
+        ]);
 
-        // $applications = Application::where('status', 'approved')
-        //     ->where('current_level', $role)
-        //     ->latest()
-        //     ->get();
-
-        $path = resource_path('data/application.json');
-    if (!File::exists($path)) {
-        abort(404, 'JSON file not found');
+        return view('content.applications.approved', $data);
     }
 
-    $json = File::get($path);
-    $data = json_decode($json, true);
-
-    $applications = collect($data['applications'])
-        ->where('status', 'approved')
-        ->values();
-
-        return view('content.applications.approved', compact('applications'));
-    }
-
-    public function rejected()
+    public function rejected(Request $request)
     {
-        // $role = Auth::user()->role;
+        $data = $this->applicationListData($request, [Application::STATUS_REJECTED]);
 
-        // $applications = Application::where('status', 'rejected')
-        //     ->where('current_level', $role)
-        //     ->latest()
-        //     ->get();
-
-
-        $path = resource_path('data/application.json');
-    if (!File::exists($path)) {
-        abort(404, 'JSON file not found');
+        return view('content.applications.rejected', $data);
     }
 
-    $json = File::get($path);
-    $data = json_decode($json, true);
+    public function show(Application $application)
+    {
+        $application->load([
+            'citizen',
+            'category',
+            'department',
+            'state',
+            'district',
+            'block',
+            'gp',
+            'assignedOfficer',
+            'histories.updatedBy',
+        ]);
 
-    $applications = collect($data['applications'])
-        ->where('status', 'rejected')
-        ->values();
+        return view('content.applications.show', [
+            'application' => $application,
+            'statuses' => Application::statuses(),
+        ]);
+    }
 
-        return view('content.applications.rejected', compact('applications'));
+    public function updateStatus(Request $request, Application $application)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(Application::statuses())],
+            'comment' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $oldStatus = $application->status;
+
+        $application->fill([
+            'status' => $validated['status'],
+            'resolved_at' => in_array($validated['status'], [
+                Application::STATUS_RESOLVED,
+                Application::STATUS_CLOSED,
+            ], true) ? now() : null,
+        ])->save();
+
+        GrievanceHistory::create([
+            'application_id' => $application->id,
+            'updated_by' => Auth::id(),
+            'old_status' => $oldStatus,
+            'new_status' => $application->status,
+            'comment' => $validated['comment'] ?? null,
+        ]);
+
+        return redirect()
+            ->route('applications.show', $application)
+            ->with('success', 'Application status updated.');
+    }
+
+    private function applicationListData(Request $request, array $statuses): array
+    {
+        $filters = $request->only(['department_id', 'category_id', 'search']);
+
+        return [
+            'applications' => $this->applicationsForStatus($statuses, $filters),
+            'categories' => Category::orderBy('name')->get(),
+            'departments' => Department::orderBy('name')->get(),
+            'filters' => $filters,
+        ];
+    }
+
+    private function applicationsForStatus(array $statuses, array $filters)
+    {
+        return Application::with([
+            'citizen',
+            'category',
+            'department',
+            'assignedOfficer',
+        ])
+            ->whereIn('status', $statuses)
+            ->when($filters['department_id'] ?? null, function ($query, $departmentId) {
+                $query->where('department_id', $departmentId);
+            })
+            ->when($filters['category_id'] ?? null, function ($query, $categoryId) {
+                $query->where('category_id', $categoryId);
+            })
+            ->when($filters['search'] ?? null, function ($query, $search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('reference_no', 'like', "%{$search}%")
+                        ->orWhere('title', 'like', "%{$search}%")
+                        ->orWhereHas('citizen', function ($query) use ($search) {
+                            $query->where('name', 'like', "%{$search}%")
+                                ->orWhere('phone', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->latest('submitted_at')
+            ->latest()
+            ->get();
     }
 }

@@ -20,8 +20,7 @@ return new class extends Migration
             $table->foreignId('state_id')->constrained();
             $table->foreignId('district_id')->constrained();
             $table->foreignId('block_id')->constrained();
-            $table->foreignId('gp_id')
-            ->constrained('grampanchayat')->constrained();
+            $table->foreignId('gp_id')->constrained('grampanchayat');
             $table->string('title');
             $table->string('reference_no')->unique();
 

@@ -9,7 +9,7 @@ class Block extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['district_id','name'];
+    protected $fillable = ['district_id', 'name', 'code'];
 
     public function district()
     {
@@ -21,7 +21,7 @@ class Block extends Model
         return $this->hasMany(Gp::class);
     }
 
-    public function application()
+    public function applications()
     {
         return $this->hasMany(Application::class);
     }

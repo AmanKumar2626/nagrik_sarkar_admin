@@ -9,14 +9,14 @@ class State extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'code'];
 
     public function districts()
     {
         return $this->hasMany(District::class);
     }
 
-    public function application()
+    public function applications()
     {
         return $this->hasMany(Application::class);
     }

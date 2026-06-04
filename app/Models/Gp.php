@@ -9,9 +9,9 @@ class Gp extends Model
 {
     use HasFactory;
 
-    protected $table = 'grampanchayat'; 
+    protected $table = 'grampanchayat';
 
-    protected $fillable = ['block_id','name'];
+    protected $fillable = ['block_id', 'name', 'code'];
 
     public function block()
     {

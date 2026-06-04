@@ -134,5 +134,11 @@ Route::middleware(['auth'])->prefix('applications')->group(function () {
     Route::get('/rejected', [ApplicationController::class, 'rejected'])
         ->name('applications.rejected');
 
+    Route::get('/{application}', [ApplicationController::class, 'show'])
+        ->name('applications.show');
+
+    Route::patch('/{application}/status', [ApplicationController::class, 'updateStatus'])
+        ->name('applications.update-status');
+
 });
 require __DIR__.'/auth.php';
