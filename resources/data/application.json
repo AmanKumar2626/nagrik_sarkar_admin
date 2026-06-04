@@ -1,0 +1,172 @@
+{
+  "applications": [
+    {
+      "id": 1,
+      "applicant_name": "Ramesh Kumar",
+      "scheme_name": "Old Age Pension",
+      "status": "new",
+      "current_level": "village",
+      "submitted_at": "2026-01-10"
+    },
+    {
+      "id": 2,
+      "applicant_name": "Sunita Devi",
+      "scheme_name": "Widow Scheme",
+      "status": "new",
+      "current_level": "village",
+      "submitted_at": "2026-01-11"
+    },
+    {
+      "id": 3,
+      "applicant_name": "Amit Yadav",
+      "scheme_name": "Farmer Aid",
+      "status": "new",
+      "current_level": "village",
+      "submitted_at": "2026-01-12"
+    },
+    {
+      "id": 4,
+      "applicant_name": "Neha Singh",
+      "scheme_name": "Student Scholarship",
+      "status": "new",
+      "current_level": "village",
+      "submitted_at": "2026-01-13"
+    },
+    {
+      "id": 5,
+      "applicant_name": "Pooja Verma",
+      "scheme_name": "Health Card",
+      "status": "new",
+      "current_level": "village",
+      "submitted_at": "2026-01-14"
+    },
+    {
+      "id": 6,
+      "applicant_name": "Rahul Mehta",
+      "scheme_name": "Disability Support",
+      "status": "new",
+      "current_level": "village",
+      "submitted_at": "2026-01-15"
+    },
+    {
+      "id": 7,
+      "applicant_name": "Anil Sharma",
+      "scheme_name": "Farmer Aid",
+      "status": "pending",
+      "current_level": "block",
+      "submitted_at": "2026-01-08"
+    },
+    {
+      "id": 8,
+      "applicant_name": "Kiran Patel",
+      "scheme_name": "Health Card",
+      "status": "pending",
+      "current_level": "block",
+      "submitted_at": "2026-01-07"
+    },
+    {
+      "id": 9,
+      "applicant_name": "Deepak Roy",
+      "scheme_name": "Old Age Pension",
+      "status": "pending",
+      "current_level": "block",
+      "submitted_at": "2026-01-06"
+    },
+    {
+      "id": 10,
+      "applicant_name": "Meena Das",
+      "scheme_name": "Widow Scheme",
+      "status": "pending",
+      "current_level": "block",
+      "submitted_at": "2026-01-05"
+    },
+    {
+      "id": 11,
+      "applicant_name": "Vikas Jain",
+      "scheme_name": "Student Scholarship",
+      "status": "pending",
+      "current_level": "block",
+      "submitted_at": "2026-01-04"
+    },
+    {
+      "id": 12,
+      "applicant_name": "Ritu Chawla",
+      "scheme_name": "Health Card",
+      "status": "approved",
+      "current_level": "state",
+      "submitted_at": "2025-12-28"
+    },
+    {
+      "id": 13,
+      "applicant_name": "Manoj Tiwari",
+      "scheme_name": "Farmer Aid",
+      "status": "approved",
+      "current_level": "state",
+      "submitted_at": "2025-12-27"
+    },
+    {
+      "id": 14,
+      "applicant_name": "Suman Gupta",
+      "scheme_name": "Old Age Pension",
+      "status": "approved",
+      "current_level": "state",
+      "submitted_at": "2025-12-26"
+    },
+    {
+      "id": 15,
+      "applicant_name": "Arjun Malhotra",
+      "scheme_name": "Student Scholarship",
+      "status": "approved",
+      "current_level": "state",
+      "submitted_at": "2025-12-25"
+    },
+    {
+      "id": 16,
+      "applicant_name": "Kavita Nair",
+      "scheme_name": "Widow Scheme",
+      "status": "approved",
+      "current_level": "state",
+      "submitted_at": "2025-12-24"
+    },
+    {
+      "id": 17,
+      "applicant_name": "Suresh Pal",
+      "scheme_name": "Farmer Aid",
+      "status": "rejected",
+      "current_level": "district",
+      "submitted_at": "2025-12-20"
+    },
+    {
+      "id": 18,
+      "applicant_name": "Nidhi Agarwal",
+      "scheme_name": "Health Card",
+      "status": "rejected",
+      "current_level": "district",
+      "submitted_at": "2025-12-19"
+    },
+    {
+      "id": 19,
+      "applicant_name": "Pankaj Mishra",
+      "scheme_name": "Old Age Pension",
+      "status": "rejected",
+      "current_level": "district",
+      "submitted_at": "2025-12-18"
+    },
+    {
+      "id": 20,
+      "applicant_name": "Asha Rani",
+      "scheme_name": "Widow Scheme",
+      "status": "rejected",
+      "current_level": "district",
+      "submitted_at": "2025-12-17"
+    },
+    {
+      "id": 21,
+      "applicant_name": "Rohit Sinha",
+      "scheme_name": "Student Scholarship",
+      "status": "rejected",
+      "current_level": "district",
+      "submitted_at": "2025-12-16"
+    }
+  ]
+}

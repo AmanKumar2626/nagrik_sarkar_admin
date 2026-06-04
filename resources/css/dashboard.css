@@ -1,0 +1,23 @@
+.gradient-pink { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+.gradient-blue { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.gradient-green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.gradient-purple { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+
+.card {
+  border-radius: 16px;
+  border: none;
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h2 { font-size: 2rem; }
+h6 { font-size: 0.9rem; }
+p { font-size: 0.8rem; }
+small { font-size: 0.75rem; }
